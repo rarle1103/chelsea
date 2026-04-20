@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chelsea</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ffd6e0, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 320px;
+}
+
+img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #ff8fab;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.star {
+    position: absolute;
+    font-size: 18px;
+    animation: float 3s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-200px); opacity: 0; }
+}
+
+.pills {
+    margin-top: 15px;
+}
+
+.pill {
+    display: inline-block;
+    margin: 6px;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    color: white;
+}
+
+/* warna-warni kapsul */
+.pill:nth-child(1){background:#ff6b6b;}
+.pill:nth-child(2){background:#feca57;}
+.pill:nth-child(3){background:#48dbfb;}
+.pill:nth-child(4){background:#1dd1a1;}
+.pill:nth-child(5){background:#5f27cd;}
+.pill:nth-child(6){background:#ff9ff3;}
+.pill:nth-child(7){background:#54a0ff;}
+.pill:nth-child(8){background:#00d2d3;}
+.pill:nth-child(9){background:#ff7f50;}
+.pill:nth-child(10){background:#10ac84;}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    
+    <img src="gambar.jpg" alt="for you">
+
+    <h2 id="title">Halooo Chelsea</h2>
+    <p id="message"></p>
+
+    <button id="btn" onclick="activateCharm()">Activate Jimat ✨</button>
+
+    <div id="pillsSection" style="display:none;">
+        <p>Ambil ini biar cepat sembuh 💊</p>
+        <div class="pills">
+            <div class="pill" onclick="takePill()">💊</div>
+            <div class="pill" onclick="takePill()">💊</div>
+            <div class="pill" onclick="takePill()">💊</div>
+            <div class="pill" onclick="takePill()">💊</div>
+            <div class="pill" onclick="takePill()">💊</div>
+            <div class="pill" onclick="takePill()">💊</div>
+            <div class="pill" onclick="takePill()">💊</div>
+            <div class="pill" onclick="takePill()">💊</div>
+            <div class="pill" onclick="takePill()">💊</div>
+            <div class="pill" onclick="takePill()">💊</div>
+        </div>
+    </div>
+
+</div>
+
+<audio id="music" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// TEXT AWAL
+const firstText = "Kamu lagi drop yah..";
+let i = 0;
+
+function typeEffect() {
+    if (i < firstText.length) {
+        document.getElementById("message").innerHTML += firstText.charAt(i);
+        i++;
+        setTimeout(typeEffect, 40);
+    }
+}
+typeEffect();
+
+// PESAN SETELAH AKTIVASI
+const messages = [
+    "Semoga kamu cepat sembuh ya 💛"
+];
+
+// ISI KAPSUL RANDOM
+const pillEffects = [
+    "✨ Healing +10",
+    "Kalo butuh apa apa info aja",
+    "🌿 Recovery +20",
+    "☀️ Mood naik",
+    "💪 Energy boost",
+    "Tinggi badan naik 0,5 cm",
+    "💛 Semangat ya",
+    "🌈 Good vibes",
+    "🛌 Istirahat bonus",
+    "✨ Cepet sembuh ya"
+];
+
+function activateCharm() {
+    document.getElementById("music").play();
+
+    const msg = document.getElementById("message");
+    msg.classList.add("fade-out");
+
+    setTimeout(() => {
+        msg.innerHTML = "";
+    }, 500);
+
+    // ganti title
+    const random = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById("title").innerText = random;
+
+    // hilangkan tombol (cuma bisa sekali)
+    document.getElementById("btn").style.display = "none";
+
+    // munculin kapsul
+    document.getElementById("pillsSection").style.display = "block";
+
+    // efek bintang
+    for (let i = 0; i < 20; i++) {
+        let star = document.createElement("div");
+        star.className = "star";
+        star.innerText = "⭐";
+        star.style.left = Math.random() * window.innerWidth + "px";
+        star.style.top = "80%";
+        document.body.appendChild(star);
+
+        setTimeout(() => star.remove(), 3000);
+    }
+}
+
+// klik kapsul
+function takePill() {
+    const random = pillEffects[Math.floor(Math.random() * pillEffects.length)];
+    alert(random);
+}
+</script>
+
+</body>
+</html>
